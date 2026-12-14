@@ -30,7 +30,7 @@ export function HowItWorks() {
   ];
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20">
+    <section className="mx-auto max-w-[1440px] px-4 pt-14 sm:px-8 sm:pt-18 lg:px-10">
       <div className="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
           <span className="font-mono-num text-xs font-bold uppercase tracking-[0.16em] text-[#B8913E]">

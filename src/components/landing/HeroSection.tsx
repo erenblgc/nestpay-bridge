@@ -17,8 +17,8 @@ export function HeroSection() {
   const weeklyUsdc = monthlyUsdc / 4;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 sm:pt-6">
-      <div className="arch-dark-panel relative overflow-hidden rounded-[24px] border border-[#0A2218] p-6 text-[#F6F4EE] shadow-lg sm:p-8 lg:p-10">
+    <section className="mx-auto max-w-[1440px] px-4 pt-4 sm:px-8 sm:pt-6 lg:px-10">
+      <div className="arch-dark-panel relative overflow-hidden rounded-[24px] border border-[#0A2218] p-6 text-[#F6F4EE] shadow-lg sm:p-10 lg:px-14 lg:py-12">
         {/* Top brass bridge rail accent */}
         <div
           aria-hidden="true"

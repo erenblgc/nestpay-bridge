@@ -12,7 +12,7 @@ function Footer() {
   const { t } = useLanguage();
   return (
     <footer className="mt-20 border-t border-[#E2DFD5] bg-[#F6F4EE]">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-4 py-8 text-xs text-[#55635C] sm:flex-row sm:items-center sm:px-6">
+      <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-2 px-5 py-8 text-xs text-[#55635C] sm:flex-row sm:items-center sm:px-8 lg:px-10">
         <span className="font-medium text-[#111C17]">{t.footer.tagline}</span>
         <span>{t.footer.rights}</span>
       </div>

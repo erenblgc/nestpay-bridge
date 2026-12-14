@@ -100,7 +100,7 @@ export default function AppWorkspacePage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 sm:py-10 lg:px-10">
       {/* Header + Role Switcher */}
       <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#E2DFD5] pb-6 md:flex-row md:items-end">
         <div>

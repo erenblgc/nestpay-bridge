@@ -26,7 +26,7 @@ export default function LedgerPage() {
   const { vaults, totalLockedUsdc, totalReleasedUsdc } = useEscrowFlow();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8 sm:py-10 lg:px-10">
       {/* Header */}
       <div className="mb-8 border-b border-[#E2DFD5] pb-6">
         <span className="font-mono-num text-xs font-bold uppercase tracking-widest text-[#B8913E]">

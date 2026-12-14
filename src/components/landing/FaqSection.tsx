@@ -14,7 +14,7 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20">
+    <section className="mx-auto max-w-[1440px] px-4 pt-14 sm:px-8 sm:pt-18 lg:px-10">
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         {/* Clean Classic Accordion FAQ */}
         <div className="lg:col-span-7">

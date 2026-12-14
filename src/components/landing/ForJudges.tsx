@@ -27,7 +27,7 @@ export function ForJudges() {
   ];
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20">
+    <section className="mx-auto max-w-[1440px] px-4 pt-14 sm:px-8 sm:pt-18 lg:px-10">
       <div className="arch-card overflow-hidden rounded-[22px]">
         {/* Architectural dark-green header band */}
         <div className="arch-dark-panel border-b border-[#B8913E]/35 px-6 py-6 text-[#F6F4EE] sm:px-8 sm:py-7">
