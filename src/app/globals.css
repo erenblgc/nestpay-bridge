@@ -3,6 +3,7 @@
 :root {
   --green-main: #0f2f21;
   --green-deep: #0a2218;
+  --green-logo: #0e2a1e;
   --green-mid: #1d4d37;
   --ivory: #f6f4ee;
   --surface: #ffffff;
@@ -41,6 +42,10 @@ html {
 
 body {
   background-color: var(--ivory);
+  background-image:
+    linear-gradient(to right, rgba(15, 47, 33, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 47, 33, 0.032) 1px, transparent 1px);
+  background-size: 44px 44px;
   color: var(--text);
   font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -60,6 +65,23 @@ h6 {
 .font-mono-num {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   font-variant-numeric: tabular-nums;
+}
+
+/* Architectural bridge-inspired surface classes */
+.arch-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 1px 2px rgba(15, 47, 33, 0.05),
+    0 12px 30px -14px rgba(15, 47, 33, 0.11);
+}
+
+.arch-dark-panel {
+  background-color: var(--green-logo);
+  background-image:
+    linear-gradient(to right, rgba(246, 244, 238, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 244, 238, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
 /* Custom subtle scrollbars */

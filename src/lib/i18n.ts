@@ -92,7 +92,7 @@ const dictionaries = {
     },
     faq: {
       eyebrow: "Questions & Walkthrough",
-      title: "FAQ Folders",
+      title: "Frequently Asked Questions",
       subtitle: "Select a folder to browse concise answers.",
       folders: [
         "Allowance & Security",
@@ -347,7 +347,7 @@ const dictionaries = {
     },
     faq: {
       eyebrow: "Sorular ve Demo",
-      title: "SSS Klasörleri",
+      title: "Sıkça Sorulan Sorular",
       subtitle: "İlgili klasöre tıklayarak soruları görüntüleyin.",
       folders: [
         "Harçlık & Güvenlik",

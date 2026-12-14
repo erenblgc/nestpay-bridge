@@ -17,6 +17,7 @@ import { getExplorerTxUrl } from "@/lib/stellar-config";
 interface StudentVaultTabProps {
   vaults: AllowanceVault[];
   currency: CurrencyCode;
+  rates: Record<CurrencyCode, number>;
   onCurrencyChange: (c: CurrencyCode) => void;
   formatConverted: (amountUsdc: number, currency: CurrencyCode) => string;
   oracleSource: "reflector-testnet" | "fallback";
@@ -34,6 +35,7 @@ const CURRENCIES: CurrencyCode[] = ["TRY", "EUR", "CLP", "USD"];
 export function StudentVaultTab({
   vaults,
   currency,
+  rates,
   onCurrencyChange,
   formatConverted,
   oracleSource,
@@ -66,12 +68,24 @@ export function StudentVaultTab({
   return (
     <div className="space-y-6">
       {/* Dark Doctor Doom Green Summary Card */}
-      <div className="rounded-2xl border border-[#0A2218] bg-[#0F2F21] p-6 text-[#F6F4EE]">
+      <div className="arch-dark-panel rounded-2xl border border-[#0A2218] p-6 text-[#F6F4EE] shadow-[0_16px_40px_rgba(10,34,24,0.22)]">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#F6F4EE]/12 pb-4">
-          <div>
+          <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B8913E]/45 bg-[#B8913E]/18 px-2.5 py-0.5 text-[11px] font-semibold text-[#F3D999]">
               Reflector SEP-40 ·{" "}
-              {oracleSource === "reflector-testnet" ? "Live Testnet" : "Reference"}
+              {oracleSource === "reflector-testnet" ? "Live FX" : "Reference"}
+            </span>
+            <span className="font-mono-num text-xs font-semibold text-[#F6F4EE]/90">
+              1 USDC ={" "}
+              <strong className="text-[#F3D999]">
+                {currency === "USD"
+                  ? "$1.00"
+                  : formatConverted(1, currency)}
+              </strong>{" "}
+              <span className="text-[#F6F4EE]/55">
+                (TRY {rates.TRY.toFixed(2)} · EUR {rates.EUR.toFixed(3)} · CLP{" "}
+                {Math.round(rates.CLP)})
+              </span>
             </span>
           </div>
 

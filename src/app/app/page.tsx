@@ -28,7 +28,7 @@ type StudentTab = "vault" | "budget" | "debts";
 
 export default function AppWorkspacePage() {
   const { t } = useLanguage();
-  const { formatConverted, source } = useRates();
+  const { rates, formatConverted, source } = useRates();
   const { address, signXdr, connectCavos, refreshBalance } = useWallet();
   const {
     vaults,
@@ -228,21 +228,26 @@ export default function AppWorkspacePage() {
             </div>
 
             {studentTab !== "vault" && (
-              <div className="flex items-center gap-1 rounded-lg border border-[#E2DFD5] bg-white p-1">
-                {(["TRY", "EUR", "CLP", "USD"] as CurrencyCode[]).map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    onClick={() => setCurrency(c)}
-                    className={`rounded-md px-2.5 py-1 font-mono-num text-xs font-semibold transition-colors cursor-pointer ${
-                      currency === c
-                        ? "bg-[#0F2F21] text-[#F6F4EE]"
-                        : "text-[#55635C] hover:text-[#111C17]"
-                    }`}
-                  >
-                    {c}
-                  </button>
-                ))}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="rounded-lg border border-[#E2DFD5] bg-white px-3 py-1.5 font-mono-num text-xs font-semibold text-[#0F2F21]">
+                  1 USDC = {formatConverted(1, currency)}
+                </span>
+                <div className="flex items-center gap-1 rounded-lg border border-[#E2DFD5] bg-white p-1">
+                  {(["TRY", "EUR", "CLP", "USD"] as CurrencyCode[]).map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => setCurrency(c)}
+                      className={`rounded-md px-2.5 py-1 font-mono-num text-xs font-semibold transition-colors cursor-pointer ${
+                        currency === c
+                          ? "bg-[#0F2F21] text-[#F6F4EE]"
+                          : "text-[#55635C] hover:text-[#111C17]"
+                      }`}
+                    >
+                      {c}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </div>
@@ -251,6 +256,7 @@ export default function AppWorkspacePage() {
             <StudentVaultTab
               vaults={vaults}
               currency={currency}
+              rates={rates}
               onCurrencyChange={setCurrency}
               formatConverted={formatConverted}
               oracleSource={source}
