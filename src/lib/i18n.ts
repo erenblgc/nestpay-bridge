@@ -30,11 +30,16 @@ const dictionaries = {
     },
     hero: {
       badge: "NestPay · Stellar Testnet · Trustless Work · Cavos · Reflector",
+      titleLead: "Send allowance once.",
+      titleAccent: "Release it weekly, on Stellar.",
       title: "Send allowance once. Release it weekly, on Stellar.",
       subtitle:
         "A staged cross-border allowance bridge for international students and their families — paired with a personal USDC budget, expense tracker, and 1-click debt settlement workspace.",
       ctaApp: "Open App",
       ctaLedger: "Inspect On-Chain",
+      metricFinality: "Finality",
+      metricFee: "Network Fee",
+      metricTools: "Stellar Tools",
       receiptTitle: "Live Allowance Bridge Preview",
       receiptTag: "Multi-Release Escrow",
       parentLocks: "Parent locks",
@@ -87,7 +92,13 @@ const dictionaries = {
     },
     faq: {
       eyebrow: "Questions & Walkthrough",
-      title: "Frequently Asked Questions",
+      title: "FAQ Folders",
+      subtitle: "Select a folder to browse concise answers.",
+      folders: [
+        "Allowance & Security",
+        "Wallet & Live FX",
+        "Payments & Audit",
+      ],
       demoTitle: "2.5-Minute Demo Walkthrough",
       demoSubtitle: "End-to-end Parent Escrow → Student Passkey Claim → Budget & Debt Pay → /ledger verification.",
       demoPlaceholder: "Embed your unlisted YouTube demo URL in FaqSection.tsx before final submission",
@@ -274,11 +285,16 @@ const dictionaries = {
     },
     hero: {
       badge: "NestPay · Stellar Testnet · Trustless Work · Cavos · Reflector",
+      titleLead: "Harçlığı tek seferde kilitle.",
+      titleAccent: "Stellar'da haftalık serbest bırak.",
       title: "Harçlığı tek seferde kilitle. Stellar'da haftalık serbest bırak.",
       subtitle:
         "Yurt dışındaki öğrenciler ve aileleri için aşamalı sınır ötesi USDC harçlık köprüsü — öğrencinin kişisel bütçe, harcama ve tek tıkla borç ödeme paneliyle tek uygulamada.",
       ctaApp: "Uygulamayı Aç",
       ctaLedger: "Zincirde İncele",
+      metricFinality: "Kesinleşme",
+      metricFee: "Ağ Ücreti",
+      metricTools: "Stellar Aracı",
       receiptTitle: "Canlı Harçlık Köprüsü Önizlemesi",
       receiptTag: "Çoklu Dilim Escrow",
       parentLocks: "Ebeveyn kilitler",
@@ -331,7 +347,13 @@ const dictionaries = {
     },
     faq: {
       eyebrow: "Sorular ve Demo",
-      title: "Sıkça Sorulan Sorular",
+      title: "SSS Klasörleri",
+      subtitle: "İlgili klasöre tıklayarak soruları görüntüleyin.",
+      folders: [
+        "Harçlık & Güvenlik",
+        "Cüzdan & Canlı Kurlar",
+        "Ödemeler & Denetim",
+      ],
       demoTitle: "2.5 Dakikalık Demo Akışı",
       demoSubtitle: "Ebeveyn Kasa Açılışı → Öğrenci Passkey Çekimi → Bütçe & Borç Ödeme → /ledger doğrulaması.",
       demoPlaceholder: "Son teslimden önce FaqSection.tsx içine YouTube demo linkinizi ekleyin",
