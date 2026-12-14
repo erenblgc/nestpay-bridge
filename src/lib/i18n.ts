@@ -99,9 +99,9 @@ const dictionaries = {
         "Wallet & Live FX",
         "Payments & Audit",
       ],
-      demoTitle: "2.5-Minute Demo Walkthrough",
+      demoTitle: "Demo Video",
       demoSubtitle: "End-to-end Parent Escrow → Student Passkey Claim → Budget & Debt Pay → /ledger verification.",
-      demoPlaceholder: "Embed your unlisted YouTube demo URL in FaqSection.tsx before final submission",
+      demoWatchYt: "Watch on YouTube",
       items: [
         {
           q: "Why split a student allowance into weekly tranches instead of sending a lump sum?",
@@ -354,9 +354,9 @@ const dictionaries = {
         "Cüzdan & Canlı Kurlar",
         "Ödemeler & Denetim",
       ],
-      demoTitle: "2.5 Dakikalık Demo Akışı",
+      demoTitle: "Demo Videosu",
       demoSubtitle: "Ebeveyn Kasa Açılışı → Öğrenci Passkey Çekimi → Bütçe & Borç Ödeme → /ledger doğrulaması.",
-      demoPlaceholder: "Son teslimden önce FaqSection.tsx içine YouTube demo linkinizi ekleyin",
+      demoWatchYt: "YouTube'da İzle",
       items: [
         {
           q: "Harçlığı tek seferde göndermek yerine neden haftalık dilimlere bölüyoruz?",

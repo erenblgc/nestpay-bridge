@@ -5,7 +5,7 @@
 NestPay is a staged cross-border allowance bridge for international students and their families built on **Stellar Testnet**, paired with an in-app personal USDC budget, expense tracker, and 1-click P2P debt settlement workspace.
 
 - **Live Demo (Vercel):** `https://your-vercel-deployment.vercel.app`
-- **2.5-Minute Demo Video (YouTube):** `https://youtu.be/your-demo-video-id`
+- **Demo Video (YouTube):** https://www.youtube.com/watch?v=CytKFzSOVUk
 - **Network:** Stellar Testnet (`Test SDF Network ; September 2015`)
 
 ---

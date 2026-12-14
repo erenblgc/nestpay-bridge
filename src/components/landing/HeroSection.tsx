@@ -17,21 +17,21 @@ export function HeroSection() {
   const weeklyUsdc = monthlyUsdc / 4;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-10">
-      <div className="arch-dark-panel relative overflow-hidden rounded-[26px] border border-[#0A2218] p-6 text-[#F6F4EE] shadow-lg sm:p-10 lg:p-14">
+    <section className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 sm:pt-6">
+      <div className="arch-dark-panel relative overflow-hidden rounded-[24px] border border-[#0A2218] p-6 text-[#F6F4EE] shadow-lg sm:p-8 lg:p-10">
         {/* Top brass bridge rail accent */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#B8913E] to-transparent opacity-75"
         />
 
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left: 3D Bridge Emblem + Bold Editorial Headline */}
           <div className="lg:col-span-7">
-            <div className="mb-7 flex items-center gap-5">
+            <div className="mb-5 flex items-center gap-4">
               {/* Sculpted 3D Bridge Showcase */}
               <div className="group relative shrink-0">
-                <div className="relative h-28 w-28 overflow-hidden rounded-2xl border border-[#B8913E]/65 bg-[#0E2A1E] shadow-lg transition-transform duration-200 group-hover:-translate-y-0.5 sm:h-32 sm:w-32">
+                <div className="relative h-24 w-24 overflow-hidden rounded-2xl border border-[#B8913E]/65 bg-[#0E2A1E] shadow-lg transition-transform duration-200 group-hover:-translate-y-0.5 sm:h-28 sm:w-28">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/nestpay-logo.jpg"
@@ -41,11 +41,11 @@ export function HeroSection() {
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <div className="font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] text-[#F3D999]">
                   Stellar Testnet · Escrow Bridge
                 </div>
-                <div className="font-heading text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                <div className="font-heading text-xl font-extrabold tracking-tight text-white">
                   NestPay
                 </div>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-num text-[11.5px] text-[#F6F4EE]/70">
@@ -56,28 +56,28 @@ export function HeroSection() {
               </div>
             </div>
 
-            <h1 className="font-heading text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.55rem]">
+            <h1 className="font-heading text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.85rem]">
               <span className="block">{h.titleLead}</span>
-              <span className="mt-1.5 block text-[#F3D999]">
+              <span className="mt-1 block text-[#F3D999]">
                 {h.titleAccent}
               </span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#F6F4EE]/80 sm:text-lg">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#F6F4EE]/80 sm:text-base">
               {h.subtitle}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 href="/app"
-                className="inline-flex items-center gap-2.5 rounded-xl bg-[#F6F4EE] px-7 py-4 text-base font-bold text-[#0F2F21] shadow-[0_10px_24px_rgba(4,14,10,0.35)] transition-all hover:-translate-y-0.5 hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#F6F4EE] px-6 py-3.5 text-sm font-bold text-[#0F2F21] shadow-md transition-all hover:-translate-y-0.5 hover:bg-white sm:text-base"
               >
                 {h.ctaApp}
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/ledger"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#F6F4EE]/28 bg-[#0A2218]/45 px-6 py-4 text-base font-semibold text-[#F6F4EE] transition-all hover:border-[#B8913E]/70 hover:bg-[#0A2218]/80"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#F6F4EE]/28 bg-[#0A2218]/45 px-5 py-3.5 text-sm font-semibold text-[#F6F4EE] transition-all hover:border-[#B8913E]/70 hover:bg-[#0A2218]/80 sm:text-base"
               >
                 {h.ctaLedger}
                 <ExternalLink className="h-4 w-4 text-[#F3D999]" />

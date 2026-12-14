@@ -1,8 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, PlayCircle } from "lucide-react";
+import { ChevronDown, ExternalLink } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
+
+const YOUTUBE_VIDEO_ID = "CytKFzSOVUk";
+const YOUTUBE_WATCH_URL = `https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`;
+const YOUTUBE_EMBED_URL = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?rel=0`;
 
 export function FaqSection() {
   const { t } = useLanguage();
@@ -51,32 +55,38 @@ export function FaqSection() {
           </div>
         </div>
 
-        {/* Demo Video Card */}
+        {/* Embedded YouTube Demo Video Card */}
         <div className="lg:col-span-5">
           <div className="arch-card rounded-2xl p-6">
-            <h3 className="font-heading text-lg font-bold text-[#111C17]">
-              {f.demoTitle}
-            </h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-heading text-lg font-bold text-[#111C17]">
+                {f.demoTitle}
+              </h3>
+              <a
+                href={YOUTUBE_WATCH_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F2F21] hover:underline"
+              >
+                {f.demoWatchYt}
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
             <p className="mt-1 text-xs leading-relaxed text-[#55635C]">
               {f.demoSubtitle}
             </p>
 
-            <div className="arch-dark-panel mt-5 flex aspect-video flex-col items-center justify-center rounded-xl border border-[#0A2218] p-6 text-center text-[#F6F4EE]">
-              <div className="mb-3 h-12 w-12 overflow-hidden rounded-xl border border-[#B8913E]/55 bg-[#0E2A1E] shadow-md">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/nestpay-logo.jpg"
-                  alt="NestPay Demo"
-                  className="h-full w-full scale-115 object-cover"
+            <div className="mt-4 overflow-hidden rounded-xl border border-[#0A2218] bg-[#0E2A1E] shadow-sm">
+              <div className="relative aspect-video w-full">
+                <iframe
+                  src={YOUTUBE_EMBED_URL}
+                  title="NestPay — Cross-Border Student Allowance Bridge on Stellar (Demo)"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full border-0"
                 />
               </div>
-              <div className="inline-flex items-center gap-1.5 text-sm font-bold text-white">
-                <PlayCircle className="h-4 w-4 text-[#B8913E]" />
-                <span>NestPay Testnet Demo</span>
-              </div>
-              <p className="mt-1 max-w-xs text-xs text-[#F6F4EE]/70">
-                {f.demoPlaceholder}
-              </p>
             </div>
           </div>
         </div>
