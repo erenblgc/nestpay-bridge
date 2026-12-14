@@ -1,12 +1,3 @@
-import {
-  Asset,
-  BASE_FEE,
-  Horizon,
-  Memo,
-  Operation,
-  StrKey,
-  TransactionBuilder,
-} from "@stellar/stellar-sdk";
 import { STELLAR_CONFIG } from "@/lib/stellar-config";
 import type { SignXdrFn } from "@/lib/trustless";
 
@@ -30,6 +21,16 @@ export async function sendStellarPayment({
   memo,
   signXdr,
 }: StellarPayParams): Promise<StellarPayResult> {
+  const {
+    Asset,
+    BASE_FEE,
+    Horizon,
+    Memo,
+    Operation,
+    StrKey,
+    TransactionBuilder,
+  } = await import("@stellar/stellar-sdk");
+
   if (!StrKey.isValidEd25519PublicKey(to)) {
     throw new Error("Invalid recipient Stellar public key (must start with G...).");
   }
@@ -41,7 +42,7 @@ export async function sendStellarPayment({
   const sourceAccount = await server.loadAccount(from);
 
   // Check if both sender and recipient hold a Testnet USDC trustline
-  let asset: Asset = Asset.native();
+  let asset = Asset.native();
   let assetCode: "USDC" | "XLM" = "XLM";
 
   try {

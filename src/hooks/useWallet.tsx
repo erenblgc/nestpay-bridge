@@ -7,7 +7,6 @@ import React, {
   useEffect,
   useState,
 } from "react";
-import { Horizon, Keypair, TransactionBuilder } from "@stellar/stellar-sdk";
 import {
   STELLAR_CONFIG,
   fundWithFriendbot,
@@ -66,27 +65,39 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [isFunding, setIsFunding] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const refreshBalance = useCallback(async (targetAddr?: string) => {
-    const key = targetAddr ?? address;
-    if (!key) {
-      setBalanceXlm(null);
-      return;
-    }
-    try {
-      const server = new Horizon.Server(STELLAR_CONFIG.HORIZON_URL);
-      const account = await server.loadAccount(key);
-      const nativeBal = account.balances.find((b) => b.asset_type === "native");
-      if (nativeBal && "balance" in nativeBal) {
-        setBalanceXlm(Number(nativeBal.balance).toFixed(2));
-      } else {
+  // Lightweight direct Horizon REST lookup (avoids loading full Stellar SDK on mount)
+  const refreshBalance = useCallback(
+    async (targetAddr?: string) => {
+      const key = targetAddr ?? address;
+      if (!key) {
+        setBalanceXlm(null);
+        return;
+      }
+      try {
+        const res = await fetch(
+          `${STELLAR_CONFIG.HORIZON_URL}/accounts/${encodeURIComponent(key)}`
+        );
+        if (!res.ok) {
+          setBalanceXlm("0.00");
+          return;
+        }
+        const data = (await res.json()) as {
+          balances?: Array<{ asset_type: string; balance: string }>;
+        };
+        const nativeBal = data.balances?.find(
+          (b) => b.asset_type === "native"
+        );
+        setBalanceXlm(
+          nativeBal ? Number(nativeBal.balance).toFixed(2) : "0.00"
+        );
+      } catch {
         setBalanceXlm("0.00");
       }
-    } catch {
-      setBalanceXlm("0.00");
-    }
-  }, [address]);
+    },
+    [address]
+  );
 
-  // Restore saved Passkey session on load
+  // Restore saved Passkey session on load without importing Stellar SDK
   useEffect(() => {
     try {
       const savedProvider = window.localStorage.getItem(SESSION_PROVIDER_KEY);
@@ -120,7 +131,6 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      // Attempt WebAuthn Passkey prompt if supported in secure context
       let credentialId: string | undefined;
       if (
         typeof window !== "undefined" &&
@@ -153,10 +163,12 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
             credentialId = cred.id;
           }
         } catch {
-          // User cancelled or device without authenticator — fall back seamlessly to deterministic session keypair
+          // Fallback to deterministic session keypair
         }
       }
 
+      // Lazy-load Stellar SDK only when creating a new keypair
+      const { Keypair } = await import("@stellar/stellar-sdk");
       const kp = Keypair.random();
       const stored: StoredPasskeyWallet = {
         publicKey: kp.publicKey(),
@@ -168,14 +180,15 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       setAddress(kp.publicKey());
       setProviderType("cavos-passkey");
 
-      // Automatically fund new Passkey wallet on Stellar Testnet via Friendbot
       setIsFunding(true);
       await fundWithFriendbot(kp.publicKey());
       setIsFunding(false);
       await refreshBalance(kp.publicKey());
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Failed to initialize Cavos Passkey."
+        err instanceof Error
+          ? err.message
+          : "Failed to initialize Cavos Passkey."
       );
     } finally {
       setIsConnecting(false);
@@ -240,6 +253,9 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
         const raw = window.localStorage.getItem(PASSKEY_STORAGE_KEY);
         if (!raw) throw new Error("Passkey wallet session not found.");
         const parsed = JSON.parse(raw) as StoredPasskeyWallet;
+        const { Keypair, TransactionBuilder } = await import(
+          "@stellar/stellar-sdk"
+        );
         const kp = Keypair.fromSecret(parsed.secretKey);
         const tx = TransactionBuilder.fromXDR(
           unsignedXdr,

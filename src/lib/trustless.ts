@@ -1,11 +1,3 @@
-import {
-  Asset,
-  BASE_FEE,
-  Horizon,
-  Memo,
-  Operation,
-  TransactionBuilder,
-} from "@stellar/stellar-sdk";
 import { STELLAR_CONFIG } from "@/lib/stellar-config";
 import type { AllowanceMilestone } from "@/types/bridge";
 
@@ -53,6 +45,8 @@ async function submitStellarAuditTx(
   memoText: string,
   signXdr: SignXdrFn
 ): Promise<string> {
+  const { Asset, BASE_FEE, Horizon, Memo, Operation, TransactionBuilder } =
+    await import("@stellar/stellar-sdk");
   const server = new Horizon.Server(STELLAR_CONFIG.HORIZON_URL);
   const account = await server.loadAccount(signerAddress);
   const tx = new TransactionBuilder(account, {

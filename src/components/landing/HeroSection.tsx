@@ -18,7 +18,7 @@ export function HeroSection() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-10">
-      <div className="arch-dark-panel relative overflow-hidden rounded-[26px] border border-[#0A2218] p-6 text-[#F6F4EE] shadow-[0_28px_64px_-12px_rgba(10,34,24,0.34)] sm:p-10 lg:p-14">
+      <div className="arch-dark-panel relative overflow-hidden rounded-[26px] border border-[#0A2218] p-6 text-[#F6F4EE] shadow-lg sm:p-10 lg:p-14">
         {/* Top brass bridge rail accent */}
         <div
           aria-hidden="true"
@@ -30,12 +30,8 @@ export function HeroSection() {
           <div className="lg:col-span-7">
             <div className="mb-7 flex items-center gap-5">
               {/* Sculpted 3D Bridge Showcase */}
-              <div className="group relative shrink-0 [perspective:900px]">
-                <div
-                  aria-hidden="true"
-                  className="absolute -bottom-2 inset-x-3 h-3.5 rounded-full bg-black/55 blur-md"
-                />
-                <div className="relative h-28 w-28 overflow-hidden rounded-2xl border border-[#B8913E]/65 bg-[#0E2A1E] shadow-[0_18px_36px_rgba(4,14,10,0.6),inset_0_1px_0_rgba(246,244,238,0.16)] transition-transform duration-300 ease-out group-hover:[transform:rotateY(-8deg)_rotateX(5deg)_translateY(-3px)] sm:h-32 sm:w-32">
+              <div className="group relative shrink-0">
+                <div className="relative h-28 w-28 overflow-hidden rounded-2xl border border-[#B8913E]/65 bg-[#0E2A1E] shadow-lg transition-transform duration-200 group-hover:-translate-y-0.5 sm:h-32 sm:w-32">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/nestpay-logo.jpg"

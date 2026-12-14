@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import type { CurrencyCode, RateSnapshot } from "@/types/bridge";
 
 const INITIAL_SNAPSHOT: RateSnapshot = {
@@ -15,7 +21,7 @@ const INITIAL_SNAPSHOT: RateSnapshot = {
   source: "fallback",
   history: [
     { time: "06:00", TRY: 38.22, EUR: 0.919, CLP: 943.2 },
-    { time: "07:00", TRY: 38.29, EUR: 0.920, CLP: 945.1 },
+    { time: "07:00", TRY: 38.29, EUR: 0.92, CLP: 945.1 },
     { time: "08:00", TRY: 38.37, EUR: 0.921, CLP: 946.4 },
     { time: "09:00", TRY: 38.49, EUR: 0.923, CLP: 949.8 },
     { time: "10:00", TRY: 38.41, EUR: 0.921, CLP: 947.5 },
@@ -31,9 +37,23 @@ export const CURRENCY_SYMBOLS: Record<CurrencyCode, string> = {
   CLP: "CLP$",
 };
 
-export function useRates() {
+interface RatesContextValue {
+  snapshot: RateSnapshot;
+  rates: Record<CurrencyCode, number>;
+  history: RateSnapshot["history"];
+  source: RateSnapshot["source"];
+  updatedAt: string;
+  loading: boolean;
+  refresh: () => Promise<void>;
+  convertFromUsdc: (amountUsdc: number, currency: CurrencyCode) => number;
+  formatConverted: (amountUsdc: number, currency: CurrencyCode) => string;
+}
+
+const RatesContext = createContext<RatesContextValue | null>(null);
+
+export function RatesProvider({ children }: { children: React.ReactNode }) {
   const [snapshot, setSnapshot] = useState<RateSnapshot>(INITIAL_SNAPSHOT);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
 
   const refresh = useCallback(async () => {
     try {
@@ -75,15 +95,29 @@ export function useRates() {
     [convertFromUsdc]
   );
 
-  return {
-    snapshot,
-    rates: snapshot.rates,
-    history: snapshot.history,
-    source: snapshot.source,
-    updatedAt: snapshot.updatedAt,
-    loading,
-    refresh,
-    convertFromUsdc,
-    formatConverted,
-  };
+  return React.createElement(
+    RatesContext.Provider,
+    {
+      value: {
+        snapshot,
+        rates: snapshot.rates,
+        history: snapshot.history,
+        source: snapshot.source,
+        updatedAt: snapshot.updatedAt,
+        loading,
+        refresh,
+        convertFromUsdc,
+        formatConverted,
+      },
+    },
+    children
+  );
+}
+
+export function useRates(): RatesContextValue {
+  const ctx = useContext(RatesContext);
+  if (!ctx) {
+    throw new Error("useRates must be used within RatesProvider");
+  }
+  return ctx;
 }

@@ -20,7 +20,7 @@ export function Navbar({ walletSlot }: NavbarProps) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E2DFD5] bg-[#F6F4EE]/94 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#E2DFD5] bg-[#F6F4EE]">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         {/* Brand with 3D Bridge Emblem */}
         <Link href="/" className="group flex items-center gap-3">

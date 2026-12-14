@@ -4,6 +4,7 @@ import React from "react";
 import { LanguageProvider, useLanguage } from "@/lib/i18n";
 import { WalletProvider } from "@/hooks/useWallet";
 import { EscrowFlowProvider } from "@/hooks/useEscrowFlow";
+import { RatesProvider } from "@/hooks/useRates";
 import { Navbar } from "@/components/Navbar";
 import { WalletButton } from "@/components/WalletButton";
 
@@ -22,15 +23,17 @@ function Footer() {
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <LanguageProvider>
-      <WalletProvider>
-        <EscrowFlowProvider>
-          <div className="flex min-h-screen flex-col">
-            <Navbar walletSlot={<WalletButton />} />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-        </EscrowFlowProvider>
-      </WalletProvider>
+      <RatesProvider>
+        <WalletProvider>
+          <EscrowFlowProvider>
+            <div className="flex min-h-screen flex-col">
+              <Navbar walletSlot={<WalletButton />} />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </div>
+          </EscrowFlowProvider>
+        </WalletProvider>
+      </RatesProvider>
     </LanguageProvider>
   );
 }
